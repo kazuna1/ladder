@@ -1,0 +1,30 @@
+// PHASE 2 · MODULE 03 · DRILL 01 — Modeling the Note in Prisma
+// HOW TO USE: `npx prisma init` (see LEARNING.md, Setup) created prisma/schema.prisma with the
+// generator + datasource blocks. Write your model HERE first, then copy it into that file
+// and run:   npx prisma migrate dev --name init
+// ---------------------------------------------------------------------------
+// THE CONCEPT
+// The Prisma schema describes your tables in one readable file. From it Prisma:
+//   1. generates the SQL migration (CREATE TABLE ...) — look at prisma/migrations/ afterwards!
+//   2. generates a TYPED client, so prisma.note.create({ data: { titel: "x" } }) is a
+//      compile error (typo caught before running).
+//
+// Attributes you'll need:
+//   @id                         primary key
+//   @default(autoincrement())   database generates the number
+//   @default(now())             set at creation
+//   @default("")                default value
+//   @updatedAt                  Prisma sets it on every update
+//   String? (with ?)            the column may be NULL — use only when "missing" is meaningful
+// ---------------------------------------------------------------------------
+
+// TODO 1: model Note — same columns as your notes_v2 table from module 02:
+//   id, title, body, isPinned, createdAt, updatedAt
+// (Prisma can't express your CHECK on title length directly — your API will validate that.)
+
+
+// TODO 2: after migrating, open prisma/migrations/<timestamp>_init/migration.sql.
+//   Compare it to the CREATE TABLE you wrote by hand. What did Prisma name things?
+//   Which of your choices did it make differently?
+
+// TODO 3: run `npx prisma studio` and add a note through the browser UI.
